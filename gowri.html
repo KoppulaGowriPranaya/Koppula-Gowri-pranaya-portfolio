@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Koppula Gowri Pranaya | AI & Software Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #6c5ce7; /* purple */
+            --secondary: #a29bfe;
+            --dark: #0f1724;
+            --darker: #0b1220;
+            --light: #e6eef8;
+            --lighter: #f6f9ff;
+            --accent: #00cec9; /* teal */
+            --glass: rgba(255,255,255,0.03);
+        }
+        *{box-sizing:border-box;margin:0;padding:0;font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif}
+        body{background: linear-gradient(180deg,var(--darker),var(--dark));color:var(--light);line-height:1.6;overflow-x:hidden}
+
+        /* NAV */
+        nav{position:fixed;top:0;left:0;right:0;padding:18px 6%;display:flex;justify-content:space-between;align-items:center;z-index:1000;background:linear-gradient(90deg, rgba(10,12,20,0.6), rgba(10,12,20,0.25));backdrop-filter: blur(6px);border-bottom:1px solid rgba(108,92,231,0.08)}
+        .logo{font-weight:800;color:var(--lighter);letter-spacing:1px}
+        .logo span{color:var(--accent)}
+        .nav-links{display:flex;gap:28px;list-style:none}
+        .nav-links a{color:var(--light);text-decoration:none;font-weight:600;position:relative}
+        .nav-links a::after{content:'';position:absolute;left:0;bottom:-6px;height:3px;width:0;background:linear-gradient(90deg,var(--primary),var(--accent));transition:width .35s}
+        .nav-links a:hover::after{width:100%}
+
+        /* HERO */
+        .hero{height:100vh;display:flex;align-items:center;padding:0 8%;position:relative;overflow:hidden}
+        .hero-left{max-width:680px;z-index:5}
+        .eyebadge{display:inline-block;padding:8px 14px;background:linear-gradient(90deg,var(--primary),var(--secondary));border-radius:999px;color:white;font-weight:700;margin-bottom:18px}
+        .hero-left h1{font-size:3rem;line-height:1.05;margin-bottom:12px;color:var(--lighter)}
+        .hero-left h1 .highlight{background:linear-gradient(90deg,var(--primary),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+        .hero-left p{color:var(--secondary);font-size:1.15rem;margin-bottom:20px}
+        .cta{display:inline-flex;gap:12px;align-items:center}
+        .btn{padding:12px 26px;border-radius:999px;background:linear-gradient(90deg,var(--primary),var(--accent));color:white;font-weight:700;border:none;cursor:pointer;box-shadow:0 10px 30px rgba(108,92,231,0.18);transition:transform .25s}
+        .btn:hover{transform:translateY(-6px)}
+        .ghost{padding:12px 20px;border-radius:999px;border:1px solid rgba(255,255,255,0.06);color:var(--light);background:transparent}
+
+        /* Floating icons */
+        .tech-gadgets{position:absolute;inset:0;pointer-events:none}
+        .tech-icon{position:absolute;opacity:0.15;filter:drop-shadow(0 6px 20px rgba(108,92,231,0.12));transition:all .35s}
+        .floating{animation:floating 8s ease-in-out infinite}
+        @keyframes floating{0%,100%{transform:translateY(0)}25%{transform:translateY(-18px)}50%{transform:translateY(-8px)}75%{transform:translateY(-14px)}}
+
+        /* Sections */
+        section{padding:6.5rem 8%;position:relative}
+        .section-title{text-align:center;font-size:2.25rem;margin-bottom:2.5rem;color:var(--lighter);position:relative}
+        .section-title::after{content:'';width:120px;height:4px;background:linear-gradient(90deg,var(--primary),var(--accent));display:block;margin:18px auto 0;border-radius:4px}
+
+        /* ABOUT */
+        .about-wrap{display:flex;gap:3.5rem;align-items:center}
+        .about-img{flex:1;min-width:320px}
+        .about-img img{width:100%;border-radius:14px;border:4px solid rgba(108,92,231,0.12);box-shadow:0 20px 60px rgba(12,14,30,0.6)}
+        .about-text{flex:1}
+        .about-text p{color:var(--secondary);margin-bottom:12px}
+        .highlight-pill{color:var(--accent);font-weight:700}
+
+        /* SKILLS */
+        .skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+        .skill-card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:18px;border-radius:12px;border:1px solid rgba(108,92,231,0.06)}
+        .skill-card h3{margin-bottom:12px;color:var(--accent);display:flex;align-items:center;gap:10px}
+        .skill-item{margin-bottom:12px}
+        .skill-name{display:flex;justify-content:space-between;font-weight:600;color:var(--lighter);margin-bottom:8px}
+        .skill-bar{height:10px;background:rgba(255,255,255,0.05);border-radius:999px;overflow:hidden}
+        .skill-progress{height:100%;background:linear-gradient(90deg,var(--primary),var(--accent));transition:width .9s ease}
+
+        /* PROJECTS */
+        .project-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+        .project-card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:12px;overflow:hidden;border:1px solid rgba(108,92,231,0.06);box-shadow:0 12px 40px rgba(0,0,0,0.45);transition:transform .35s}
+        .project-card:hover{transform:translateY(-10px)}
+        .project-card img{width:100%;height:180px;object-fit:cover}
+        .project-info{padding:16px}
+        .project-info h3{margin-bottom:8px;color:var(--lighter)}
+        .project-info p{color:var(--secondary);font-size:0.95rem}
+
+        /* CONTACT */
+        .contact-content{text-align:center}
+        .contact-email{display:inline-block;padding:12px 18px;border-radius:999px;background:linear-gradient(90deg,var(--primary),var(--accent));color:white;text-decoration:none;font-weight:700;margin-bottom:18px}
+        .social-links{display:flex;justify-content:center;gap:18px;margin-top:12px}
+        .social-links a{width:50px;height:50px;border-radius:50%;display:inline-grid;place-items:center;background:rgba(255,255,255,0.03);border:1px solid rgba(108,92,231,0.06);text-decoration:none;color:var(--light)}
+
+        footer{text-align:center;padding:2.5rem 0;color:var(--secondary);border-top:1px solid rgba(108,92,231,0.04);margin-top:2rem}
+
+        /* Responsive */
+        @media (max-width:1000px){.skills-grid{grid-template-columns:repeat(2,1fr)}.project-grid{grid-template-columns:repeat(2,1fr)}.about-wrap{flex-direction:column}.hero-left h1{font-size:2.4rem}}
+        @media (max-width:640px){nav{padding:12px 4%}.nav-links{display:none}.hero{padding-top:80px}.hero-left h1{font-size:1.9rem}.project-grid{grid-template-columns:1fr}.skills-grid{grid-template-columns:1fr}}
+
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="logo">Koppula Gowri Pranaya</div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero -->
+    <section id="home" class="hero">
+        <div class="hero-left">
+            <div class="eyebadge">Computer Science • Python • Dev</div>
+            <h1>Hi, I'm <span class="highlight">Gowri Pranaya</span><br>Exploring New Ideas, Learning Every Day</h1>
+            <p>Driven by a love for computer science and Python, I explore AI and web development — learning and experimenting.</p>
+            <div class="cta" style="margin-top:18px">
+                <a class="btn" href="#projects">Explore Projects</a>
+                <a class="ghost" href="#contact">Get in touch</a>
+            </div>
+        </div>
+
+        <!-- Floating tech icons (same colorful vibe) -->
+        <div class="tech-gadgets" aria-hidden="true">
+            <img src="https://cdn-icons-png.flaticon.com/512/1055/1055687.png" class="tech-icon floating" style="width:110px;top:6%;left:6%;animation-delay:0s;" alt="laptop">
+            <img src="https://cdn-icons-png.flaticon.com/512/1820/1820733.png" class="tech-icon floating" style="width:90px;bottom:10%;left:8%;animation-delay:.4s;" alt="ai">
+            <img src="https://cdn-icons-png.flaticon.com/512/2933/2933245.png" class="tech-icon floating" style="width:95px;top:14%;right:8%;animation-delay:.2s;" alt="drone">
+            <img src="https://cdn-icons-png.flaticon.com/512/2721/2721620.png" class="tech-icon floating" style="width:80px;bottom:12%;right:10%;animation-delay:.6s;" alt="cloud">
+            <img src="https://cdn-icons-png.flaticon.com/512/1086/1086741.png" class="tech-icon floating" style="width:70px;top:46%;left:16%;animation-delay:.35s;" alt="server">
+            <img src="https://cdn-icons-png.flaticon.com/512/2885/2885253.png" class="tech-icon floating" style="width:56px;top:56%;right:18%;animation-delay:.5s;" alt="database">
+            <img src="https://cdn-icons-png.flaticon.com/512/2103/2103633.png" class="tech-icon floating" style="width:68px;top:28%;left:26%;animation-delay:.15s;" alt="nn">
+            <img src="https://cdn-icons-png.flaticon.com/512/3344/3344372.png" class="tech-icon floating" style="width:60px;top:66%;right:26%;animation-delay:.85s;" alt="blockchain">
+        </div>
+    </section>
+
+    <!-- About -->
+    <section id="about">
+        <h2 class="section-title">About Me</h2>
+        <div class="about-wrap">
+            <div class="about-img">
+                <!-- Replace 'photo.jpg' with your actual image file -->
+                <img src="pic1.jpg" alt="Koppula Gowri Pranaya">
+            </div>
+            <div class="about-text">
+                <p>I'm <strong><u>Koppula Gowri Pranaya</u></strong>, a passionate Computer Science student and developer. I love solving algorithmic problems, automating workflows with Python, and building small web apps. I enjoy learning new tools and turning ideas into working prototypes.</p>
+                <p>Currently pursuing B.Tech in with running cgpa of <u><b>9.34</u> and actively working on projects involving Python, Flask, and basic machine learning. I'm open to internships and project collaborations.</p>
+
+                <p style="margin-top:12px"><span class="highlight-pill">Email:</span> gowripranayakoppula@gmail.com &nbsp; • &nbsp; <span class="highlight-pill">Phone:</span> 6300338663</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills">
+        <h2 class="section-title">Skills</h2>
+        <div class="skills-grid">
+            <div class="skill-card">
+                <h3><i class="fas fa-code"></i>&nbsp;Technical</h3>
+                <div class="skill-item">
+                    <div class="skill-name"><span>Python</span><span>90%</span></div>
+                    <div class="skill-bar"><div class="skill-progress" style="width:90%"></div></div>
+                </div>
+				<div class="skill-item">
+                    <div class="skill-name"><span>Machine Learning</span><span>50%</span></div>
+                    <div class="skill-bar"><div class="skill-progress" style="width:50%"></div></div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-name"><span>Web Dev (HTML/CSS/JS)</span><span>70%</span></div>
+                    <div class="skill-bar"><div class="skill-progress" style="width:82%"></div></div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-name"><span>Flask / Django (basics)</span><span>40%</span></div>
+                    <div class="skill-bar"><div class="skill-progress" style="width:50%"></div></div>
+                </div>
+				<div class="skill-item">
+                    <div class="skill-name"><span>database Management</span><span>60%</span></div>
+                    <div class="skill-bar"><div class="skill-progress" style="width:40%"></div></div>
+                </div>
+				<div class="skill-item">
+                    <div class="skill-name"><span>cloud computing</span><span>40%</span></div>
+                    <div class="skill-bar"><div class="skill-progress" style="width:50%"></div></div>
+                </div>
+				<div class="skill-item">
+                    <div class="skill-name"><span>java</span><span>45%</span></div>
+                    <div class="skill-bar"><div class="skill-progress" style="width:40%"></div></div>
+                </div>
+				
+            </div>
+
+            <div class="skill-card">
+                <h3><i class="fas fa-users"></i>&nbsp;Soft Skills</h3>
+                <div class="skill-item"><div class="skill-name"><span>Communication</span><span>85%</span></div><div class="skill-bar"><div class="skill-progress" style="width:85%"></div></div></div>
+                <div class="skill-item"><div class="skill-name"><span>Teamwork</span><span>90%</span></div><div class="skill-bar"><div class="skill-progress" style="width:90%"></div></div></div>
+                <div class="skill-item"><div class="skill-name"><span>Problem Solving</span><span>86%</span></div><div class="skill-bar"><div class="skill-progress" style="width:86%"></div></div></div>
+                <div class="skill-item"><div class="skill-name"><span>engaging in activities</span><span>82%</span></div><div class="skill-bar"><div class="skill-progress" style="width:82%"></div></div></div>
+			    <div class="skill-item"><div class="skill-name"><span>Problem solving</span><span>92%</span></div><div class="skill-bar"><div class="skill-progress" style="width:92%"></div></div></div>
+				<div class="skill-item"><div class="skill-name"><span>Time Management</span><span>82%</span></div><div class="skill-bar"><div class="skill-progress" style="width:82%"></div></div></div>
+			</div>
+			
+
+            <div class="skill-card">
+                <h3><i class="fas fa-tools"></i>&nbsp;Tools & Tech</h3>
+                <div class="skill-item"><div class="skill-name"><span>Git & GitHub</span><span>75%</span></div><div class="skill-bar"><div class="skill-progress" style="width:75%"></div></div></div>
+                <div class="skill-item"><div class="skill-name"><span>Orange tool</span><span>90%</span></div><div class="skill-bar"><div class="skill-progress" style="width:90%"></div></div></div>
+				<div class="skill-item"><div class="skill-name"><span>TensorFlow / PyTorch (basics)</span><span>30%</span></div><div class="skill-bar"><div class="skill-progress" style="width:30%"></div></div></div>
+                <div class="skill-item"><div class="skill-name"><span>SQL & Databases</span><span>78%</span></div><div class="skill-bar"><div class="skill-progress" style="width:78%"></div></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects">
+        <h2 class="section-title">Featured Projects</h2>
+        <div class="project-grid">
+            <div class="project-card">
+                <img src="project1.png" alt="Automation Tool">
+                <div class="project-info">
+                    <h3>Python Automation Toolkit</h3>
+                    <p>Scripts to automate file organization, batch renaming, and scheduled email reminders. Built with Python and simple CLI interfaces.</p>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <img src="project2.png" alt="Flask App">
+                <div class="project-info">
+                    <h3>Flask To-Do Web App</h3>
+                    <p>Lightweight CRUD web application to manage personal tasks. Uses Flask, SQLite and responsive front-end.</p>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <img src="project3.png" alt="Chatbot">
+                <div class="project-info">
+                    <h3>Chatbot Prototype</h3>
+                    <p>Prototype conversational agent using rule-based intents and basic NLP to answer FAQs and guide users.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+        <h2 class="section-title">Let's Connect</h2>
+        <div class="contact-content">
+            <a class="contact-email" href="mailto:gowripranayakoppula@gmail.com"><i class="fas fa-envelope"></i>&nbsp; gowripranayakoppula@gmail.com</a>
+            <p style="margin-top:12px;color:var(--secondary)">Gudlavalleru, Andhra Pradesh</p>
+            <div class="social-links">
+                <a href="https://www.linkedin.com/in/gowri-pranaya-koppula-867079293/" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                <a href="https://github.com/KoppulaGowriPranaya" title="GitHub"><i class="fab fa-github"></i></a>
+                <a href="https://www.instagram.com/gowri.koppula/" title="Instagram"><i class="fab fa-instagram"></i></a>
+            </div>
+        </div>
+    </section>
+    <footer>
+        <p>&copy; 2025 Koppula Gowri Pranaya. All rights reserved.</p>
+    </footer>
+    <script>
+        // navbar scroll effect
+        window.addEventListener('scroll', ()=>{
+            const nav=document.querySelector('nav');
+            nav.style.backdropFilter = window.scrollY>40? 'blur(8px)':'blur(6px)';
+            nav.style.background = window.scrollY>40? 'linear-gradient(90deg, rgba(12,14,28,0.85), rgba(8,10,18,0.6))':'linear-gradient(90deg, rgba(10,12,20,0.6), rgba(10,12,20,0.25))';
+        });
+
+        // smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(a=>{
+            a.addEventListener('click', e=>{
+                const target=document.querySelector(a.getAttribute('href'));
+                if(target){e.preventDefault();target.scrollIntoView({behavior:'smooth'});} 
+            });
+        });
+
+        // reveal skill bars when in view
+        function revealSkills(){
+            document.querySelectorAll('.skill-progress').forEach(sp=>{
+                const rect=sp.getBoundingClientRect();
+                if(rect.top < window.innerHeight - 80){
+                    sp.style.width = sp.style.width || sp.getAttribute('data-w') || sp.style.width;
+                }
+            });
+        }
+        window.addEventListener('scroll', revealSkills);
+        window.addEventListener('load', revealSkills);
+    </script>
+</body>
+</html>
+
